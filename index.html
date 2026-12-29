@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="JK Meesho Listing Studio - mobile-first catalog workspace">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>JK Meesho Listing Studio</title>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="logo">JK</div><div><b>JK Meesho Listing Studio</b><small>Mobile Catalog Workspace</small></div></div><div class="head-actions"><button id="restoreBtn" class="ghost">Restore</button><button id="backupBtn" class="ghost">Backup</button></div></header>
+<main>
+<section class="welcome"><div><span class="eyebrow">YOUR LISTING WORKSPACE</span><h1>Catalog बनाइए,<br>आसानी से लिस्ट कीजिए।</h1><p>पहले प्रोडक्ट तैयार करें। Direct Listing और Panel विकल्प आगे जोड़े जाएँगे।</p></div><div class="status"><i></i> Local mode</div></section>
+<nav class="tabs"><button class="tab active" data-tab="products">Products</button><button class="tab" data-tab="templates">Templates</button><button class="tab" data-tab="listing">Listing</button></nav>
+<section id="products" class="panel active">
+<div class="section-head"><div><h2>आपके Products</h2><p id="productCount">अभी कोई प्रोडक्ट नहीं</p></div><button id="newProduct" class="primary">＋ नया प्रोडक्ट</button></div>
+<div id="productList" class="product-list"><div class="empty"><div class="empty-icon">▧</div><b>अभी कोई प्रोडक्ट नहीं है</b><p>नया प्रोडक्ट जोड़कर शुरुआत करें।</p><button class="primary" id="emptyAdd">पहला प्रोडक्ट जोड़ें</button></div></div>
+</section>
+<section id="templates" class="panel">
+<div class="section-head"><div><h2>Product Templates</h2><p>Category के हिसाब से fields और size chart सेव करें।</p></div></div>
+<div class="template-create"><label>Template का नाम<input id="templateName" placeholder="जैसे EC product"></label><label>Category<input id="templateCategory" placeholder="जैसे Women Western Wear"></label><button id="saveTemplate" class="primary">Template सेव करें</button></div>
+<div id="templateList" class="template-list"></div>
+</section>
+<section id="listing" class="panel">
+<div class="section-head"><div><h2>Listing Center</h2><p>कनेक्शन की स्थिति और अगला कदम।</p></div></div>
+<div class="mode-card"><div class="mode-icon">↗</div><div><b>Direct Listing</b><p>अधिकृत Meesho API / integration की पुष्टि बाकी है। अभी कोई listing अपने-आप submit नहीं होगी।</p><span class="pill pending">Verification pending</span></div></div>
+<div class="mode-card"><div class="mode-icon">▤</div><div><b>Meesho Panel Fallback</b><p>अगले चरण में Supplier Panel के नए तीन-पेज फॉर्म के लिए step-by-step autofill workflow जोड़ा जाएगा। अंतिम Submit आपके नियंत्रण में रहेगा।</p><span class="pill planned">Planned</span></div></div>
+<div class="notice"><b>महत्वपूर्ण</b><p>यह build अभी product data तैयार और सेव करता है। Meesho account password या OTP यहाँ न डालें।</p></div>
+</section>
+</main>
+<dialog id="productDialog"><form id="productForm" method="dialog">
+<div class="dialog-head"><div><span class="eyebrow">PRODUCT DETAILS</span><h2 id="dialogTitle">नया Product</h2></div><button type="button" class="close" id="closeDialog">×</button></div>
+<input type="hidden" id="productId">
+<div class="form-grid"><label class="wide">Product Name *<input id="pName" required placeholder="उदाहरण: Floral printed gown"></label>
+<label>Category<input id="pCategory" placeholder="Women Western Wear"></label><label>Brand<input id="pBrand" value="Kayra Enterprise"></label>
+<label>Product ID / SKU<input id="pSku" placeholder="Unique product ID"></label><label>Color<input id="pColor" placeholder="Green"></label>
+<label>Fabric<input id="pFabric" placeholder="Rayon"></label><label>Pattern<input id="pPattern" placeholder="Printed"></label>
+<label class="wide">Description<textarea id="pDescription" rows="3" placeholder="Product details..."></textarea></label>
+<label>Meesho Price (₹)<input id="pPrice" type="number" min="0" step="0.01"></label><label>MRP (₹)<input id="pMrp" type="number" min="0" step="0.01"></label>
+<label>Stock<input id="pStock" type="number" min="0" step="1" value="1"></label><label>HSN Code<input id="pHsn" inputmode="numeric"></label>
+<label class="wide">Product Images <small>अधिकतम 4 फोटो चुनें</small><input id="pImages" type="file" accept="image/*" multiple></label><div id="imagePreview" class="image-preview wide"></div>
+</div>
+<div class="size-head"><div><h3>Size Chart</h3><small>Measurements और stock अलग-अलग रखें।</small></div><button type="button" id="addSize" class="ghost">＋ Size</button></div>
+<div class="table-wrap"><table><thead><tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hip</th><th>Length</th><th>Shoulder</th><th>Qty</th><th></th></tr></thead><tbody id="sizeRows"></tbody></table></div>
+<div class="dialog-actions"><button type="button" class="ghost" id="cancelProduct">Cancel</button><button type="submit" class="primary">Product सेव करें</button></div>
+</form></dialog>
+<input id="restoreFile" type="file" accept="application/json" hidden>
+<footer>JK Meesho Listing Studio <span>v0.2 · Website-first prototype</span></footer>
+</body><script src="app.js"></script>
+</html>

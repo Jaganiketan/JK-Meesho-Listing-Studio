@@ -1,0 +1,33 @@
+# JK Meesho Listing Studio v0.1
+
+## What is included
+- `manifest.json`, `popup.html`, `popup.js`: unified browser-extension popup.
+- `common-engine.js`: preserved Common Template Manager v1.4.9 content script.
+- `size-price-engine.js`: preserved v3.30 Size + Price content script.
+- `new-layout-adapter.js`: new read-only detector for the three Meesho listing steps.
+- `studio-web/`: offline-first mobile product/size-chart workspace prototype.
+- `legacy_sources/`: original uploaded ZIP files extracted unchanged for reference.
+
+## Important limits of this first build
+- This is a first development build, not a fully verified production integration.
+- The new layout adapter currently DETECTS the active page and reports visible controls. It does not yet autofill the new three-page layout or submit a catalogue.
+- The legacy engines were preserved. Their old selectors and behavior have not yet been validated against the new Meesho layout.
+- The web workspace saves data in the browser's local storage and exports/imports JSON. It is not yet connected to the extension's storage.
+- No Meesho password, OTP, API token, or credentials are collected.
+- No paid API, paid hosting, paid plugin, or external tracking is used.
+
+## Extension loading
+1. Extract this ZIP into a folder.
+2. Open the extension manager in a browser that supports Manifest V3 extensions.
+3. Enable Developer Mode if that browser offers it.
+4. Choose Load unpacked and select this folder.
+5. Open `https://supplier.meesho.com/` and use the extension popup.
+6. Press **DETECT CURRENT PAGE — NO CHANGES** on each of the three listing steps.
+
+Note: Standard Chrome on Android does not support desktop extensions. Use a compatible Android browser that supports unpacked/installed extensions, and verify that it permits the required Meesho site permissions. Browser support can vary.
+
+## Mobile web prototype
+Open `studio-web/index.html` locally for a quick preview, or host the static folder on a free static host you control. For PWA install/offline service-worker support, it must be served over HTTPS or localhost. This prototype does not submit data to Meesho.
+
+## Next engineering step
+Collect diagnostic reports from Page 1, Page 2 and Page 3 using the new layout detector. Use those reports to build field mappings and a safe, verified autofill adapter, one page at a time.

@@ -36,11 +36,12 @@
 <label>Fabric<input id="pFabric" placeholder="Rayon"></label><label>Pattern<input id="pPattern" placeholder="Printed"></label>
 <label class="wide">Description<textarea id="pDescription" rows="3" placeholder="Product details..."></textarea></label>
 <label>Meesho Price (₹)<input id="pPrice" type="number" min="0" step="0.01"></label><label>MRP (₹)<input id="pMrp" type="number" min="0" step="0.01"></label>
-<label>Stock<input id="pStock" type="number" min="0" step="1" value="1"></label><label>HSN Code<input id="pHsn" inputmode="numeric"></label>
+<label class="wide">Inventory <small>हर चुने हुए Size की Quantity अलग से भरें। Total Stock अपने-आप जुड़ेगा।</small><input id="pStock" type="number" value="0" readonly></label><label>HSN Code<input id="pHsn" inputmode="numeric"></label>
 <label class="wide">Product Images <small>अधिकतम 4 फोटो चुनें</small><input id="pImages" type="file" accept="image/*" multiple></label><div id="imagePreview" class="image-preview wide"></div>
 </div>
-<div class="size-head"><div><h3>Size Chart</h3><small>Measurements और stock अलग-अलग रखें।</small></div><button type="button" id="addSize" class="ghost">＋ Size</button></div>
-<div class="table-wrap"><table><thead><tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hip</th><th>Length</th><th>Shoulder</th><th>Qty</th><th></th></tr></thead><tbody id="sizeRows"></tbody></table></div>
+<div class="size-head"><div><h3>Fixed Size Master Chart</h3><small>सिर्फ उपलब्ध Size चुनें। Measurements फिक्स हैं; Shoulder हमेशा खाली रहेगा।</small></div></div>
+<div id="sizeChoices" class="size-choices" aria-label="Available sizes"></div>
+<div class="table-wrap fixed-size-wrap"><table class="fixed-size-table"><thead><tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hip</th><th>Length</th><th>Shoulder</th><th>Qty</th></tr></thead><tbody id="sizeRows"></tbody></table></div>
 <div class="dialog-actions"><button type="button" class="ghost" id="cancelProduct">Cancel</button><button type="submit" class="primary">Product सेव करें</button></div>
 </form></dialog>
 <input id="restoreFile" type="file" accept="application/json" hidden>

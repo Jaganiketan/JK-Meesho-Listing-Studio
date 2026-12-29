@@ -30,13 +30,20 @@
 <dialog id="productDialog"><form id="productForm" method="dialog">
 <div class="dialog-head"><div><span class="eyebrow">PRODUCT DETAILS</span><h2 id="dialogTitle">नया Product</h2></div><button type="button" class="close" id="closeDialog">×</button></div>
 <input type="hidden" id="productId">
-<div class="form-grid"><label class="wide">Product Name *<input id="pName" required placeholder="उदाहरण: Floral printed gown"></label>
-<label>Category<input id="pCategory" placeholder="Women Western Wear"></label><label>Brand<input id="pBrand" value="Kayra Enterprise"></label>
-<label>Product ID / SKU<input id="pSku" placeholder="Unique product ID"></label><label>Color<input id="pColor" placeholder="Green"></label>
-<label>Fabric<input id="pFabric" placeholder="Rayon"></label><label>Pattern<input id="pPattern" placeholder="Printed"></label>
-<label class="wide">Description<textarea id="pDescription" rows="3" placeholder="Product details..."></textarea></label>
-<label>Meesho Price (₹)<input id="pPrice" type="number" min="0" step="0.01"></label><label>MRP (₹)<input id="pMrp" type="number" min="0" step="0.01"></label>
-<label class="wide">Inventory <small>हर चुने हुए Size की Quantity अलग से भरें। Total Stock अपने-आप जुड़ेगा।</small><input id="pStock" type="number" value="0" readonly></label><label>HSN Code<input id="pHsn" inputmode="numeric"></label>
+<div class="notice field-note"><b>Meesho AI Auto Fill</b><p>Color, Print/Pattern Type, Surface Styling, Fit/Shape, Neck, Sleeve Styling, Length, Occasion, Generic Name, Product Name, Sleeve Length, Type, Pattern, Add On और Product Description जैसे AI Auto Fill fields यहाँ दोबारा नहीं भरने हैं। Meesho Panel में AI इन्हें भरेगा; submit से पहले जाँच लें।</p></div>
+<div class="form-grid">
+<label class="wide">Internal Product Name * <small>सिर्फ अपने रिकॉर्ड के लिए; Meesho Product Name AI बनाएगा।</small><input id="pName" required placeholder="उदाहरण: Brown midi dress"></label>
+<label>Category / Product Type<input id="pCategory" placeholder="Women Western Wear"></label>
+<label>Brand <small>Meesho में manually भरना है</small><input id="pBrand" value="Kayra Enterprise"></label>
+<label>Style Code / Product ID<input id="pSku" placeholder="Unique product ID"></label>
+<label>Fabric * <small>Meesho में manually भरना है</small><input id="pFabric" placeholder="Cotton Blend"></label>
+<label>Net Quantity (N) *<input id="pNetQty" type="number" min="1" step="1" value="1"></label>
+<label>Net Weight (grams) *<input id="pNetWeight" type="number" min="0" step="1" placeholder="450"></label>
+<label>Character<input id="pCharacter" placeholder="Optional"></label>
+<label>HSN Code<input id="pHsn" inputmode="numeric" placeholder="HSN code"></label>
+<label>Meesho Price (₹)<input id="pPrice" type="number" min="0" step="0.01"></label>
+<label>MRP (₹)<input id="pMrp" type="number" min="0" step="0.01"></label>
+<label class="wide">Inventory <small>हर चुने हुए Size की Quantity अलग से भरें। Total Stock अपने-आप जुड़ेगा।</small><input id="pStock" type="number" value="0" readonly></label>
 <label class="wide">Product Images <small>अधिकतम 4 फोटो चुनें</small><input id="pImages" type="file" accept="image/*" multiple></label><div id="imagePreview" class="image-preview wide"></div>
 </div>
 <div class="size-head"><div><h3>Fixed Size Master Chart</h3><small>सिर्फ उपलब्ध Size चुनें। Measurements फिक्स हैं; Shoulder हमेशा खाली रहेगा।</small></div></div>
